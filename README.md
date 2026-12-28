@@ -34,8 +34,10 @@ on one mobile-friendly page, in Hindi + English.
 - **🌱 Sowing-window advisory** — per-crop cards with ideal sowing months, harvest
   months, water need, and a **"sow now?" (अभी बोयें?)** indicator computed from the
   current month.
-- **Glassmorphism dark UI**, fully responsive, Hindi + English labels throughout.
-  Zero dependencies, no CDN, no backend, no API keys — works offline once loaded.
+- **Mandi price-board UI** (see [Design](#design)), fully responsive and
+  mobile-first, Hindi + English labels throughout. Zero JS dependencies, no
+  backend, no API keys; the only external request is Google Fonts, with system
+  font fallbacks if it cannot load.
 
 > **Data note:** prices are illustrative, modelled on MSP / typical UP mandi levels
 > (₹/quintal) with a deterministic seeded series per crop–mandi pair, so the demo is
@@ -43,9 +45,46 @@ on one mobile-friendly page, in Hindi + English.
 > day's bhaav before selling. The data module is shaped so a real feed can replace
 > it without touching the UI or logic.
 
+## Design
+
+**Identity — a modern mandi price-board / agricultural almanac.** The page opens
+the way a farmer's day at the mandi opens: with the rate board. Today's
+Gorakhpur bhaav for all six crops sits chalked on a deep leaf-green board in
+divided cells with harvest-amber figures — the one bold, memorable element.
+Everything below stays quiet, disciplined paper so the board carries the
+identity alone: the price chart and best-mandi ranking read like ruled ledger
+entries (stat strips and tables divided by hairlines, not identical cards),
+the profit calculator sits on a leaf tint, and the sowing advisory opens
+directly onto the paper with sow-now crops tinted leaf-green.
+
+- **Palette:** board/leaf green `#143d22` / `#1e5631` (primary), harvest amber
+  `#f2b705` (best-price and sow-now highlights, always paired with text —
+  never colour alone), warm paper `#f6f4e9`, surface `#fffdf4`, soil-brown
+  ink `#33291d`, muted `#5f5947`. Body text contrast is ≥ 6.3:1; no
+  gradients, no gradient text.
+- **Type:** [Fraunces](https://fonts.google.com/specimen/Fraunces) (display —
+  characterful serif for the board title and section headings) +
+  [Hind](https://fonts.google.com/specimen/Hind) (body; supports Devanagari
+  for Hindi crop names), `font-display: swap` with system fallbacks. Prices
+  use tabular numerals so figures line up like a ledger.
+- **Principles:** mobile-first for farmers on phones (375px with no
+  page-level horizontal scroll; the chart scrolls inside its own box so axis
+  labels stay legible), 44px+ touch targets, visible 3px focus rings,
+  `aria-live` result regions, empty states that say what to enter next,
+  inline SVG icons in one stroke style (no emoji icons), one orchestrated
+  load reveal with `prefers-reduced-motion` respected, and themed selection,
+  caret and scrollbars.
+
+Design guidance applied from downloaded agent skills: Anthropic's
+**frontend-design** (subject-grounded identity, boldness spent in one place),
+**ui-ux-pro-max** quick reference (accessibility, touch, layout, typography,
+forms and chart rules), Impeccable's **craft floor** (contrast, states,
+browser surfaces, no eyebrow kickers / identical card grids / gradient text),
+and the **taste-skill** (plain language, one dominant idea, restraint).
+
 ## Tech stack
 
-- HTML5 + CSS3 (glassmorphism, `backdrop-filter`, CSS grid/flex, mobile-first)
+- HTML5 + CSS3 (custom properties, CSS grid/flex, mobile-first, no framework)
 - Vanilla JavaScript (ES modules) — no framework, no build step
 - Hand-rolled SVG chart
 - Node.js built-in test runner (`node:test`) for unit tests
@@ -56,7 +95,7 @@ on one mobile-friendly page, in Hindi + English.
 mandimitra/
 ├── index.html          # page structure (4 sections)
 ├── css/
-│   └── styles.css      # glassmorphism dark theme, responsive layout
+│   └── styles.css      # price-board design system, responsive layout
 ├── js/
 │   ├── data.js         # embedded dataset: crops, mandis, deterministic
 │   │                   #   30-day price series (seeded PRNG), sowing windows
