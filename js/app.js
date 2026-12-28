@@ -18,7 +18,7 @@ const mandiLabel = (m) => `${m.nameHi} · ${m.nameEn}`;
 
 // ── Hero chips: today's Gorakhpur bhaav per crop ─────────────────────────
 $("heroStats").innerHTML = CROPS.map(
-  (c) => `<span class="chip">${c.nameHi} ${c.nameEn} <b>${inr(latestPrice(c.id, "gorakhpur"))}/q</b></span>`
+  (c) => `<span class="chip"><span class="chip-name">${c.nameHi} · ${c.nameEn}</span><b>${inr(latestPrice(c.id, "gorakhpur"))}</b></span>`
 ).join("");
 
 // ── Price chart ──────────────────────────────────────────────────────────
@@ -75,8 +75,8 @@ function renderChart() {
   <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="${crop.nameEn} price in ${mandi.nameEn}, last 30 days">
     <defs>
       <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#7ee08a" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="#7ee08a" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#1e5631" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#1e5631" stop-opacity="0"/>
       </linearGradient>
     </defs>
     ${grid}
@@ -85,7 +85,10 @@ function renderChart() {
     <circle class="dot" cx="${x(minI)}" cy="${y(lo)}" r="4"/>
     <circle class="dot" cx="${x(maxI)}" cy="${y(hi)}" r="4"/>
     <circle class="dot-latest" cx="${x(lastI)}" cy="${y(stats.latest)}" r="5.5"/>
-    <text class="tag" x="${Math.min(x(lastI), W - 90)}" y="${Math.max(y(stats.latest) - 12, 16)}" text-anchor="middle">${inr(stats.latest)}/q</text>
+    <text class="axis-title" x="${padL}" y="16">₹/quintal · ₹/क्विंटल</text>
+    <text class="tag-soft" x="${x(maxI)}" y="${Math.max(y(hi) - 10, 16)}" text-anchor="middle">zyada ${inr(hi)}</text>
+    <text class="tag-soft" x="${x(minI)}" y="${Math.min(y(lo) + 20, H - padB - 4)}" text-anchor="middle">kam ${inr(lo)}</text>
+    <text class="tag" x="${Math.min(x(lastI), W - 90)}" y="${Math.max(y(stats.latest) - 12, 16)}" text-anchor="middle">aaj ${inr(stats.latest)}/q</text>
     ${xLabels}
   </svg>`;
   $("chartBox").setAttribute("aria-label",
@@ -108,7 +111,7 @@ function renderBest() {
   const rows = ranked.map((r, i) => {
     const m = mandiById(r.mandi);
     return `<tr class="${i === 0 ? "best-row" : ""}">
-      <td>${m.nameHi} · ${m.nameEn}${i === 0 ? '<span class="badge">BEST · सबसे अच्छा</span>' : ""}</td>
+      <td>${m.nameHi} · ${m.nameEn}${i === 0 ? '<span class="badge">Best · सबसे अच्छा</span>' : ""}</td>
       <td class="hide-sm">${r.distanceKm} km</td>
       <td>${inr(r.price)}/q</td>
       <td class="hide-sm">${inr(r.gross)}</td>
@@ -123,16 +126,21 @@ function renderBest() {
     const bm = mandiById(best.mandi);
     const extra = home ? best.net - home.net : 0;
     verdict = best.mandi === "gorakhpur"
-      ? `<div class="recommend">✅ <b>Gorakhpur mein hi bechen · गोरखपुर में ही बेचें</b> — door ki mandi ka zyada bhaav dhulai mein kha jata hai. Net: <b>${inr(best.net)}</b> (${inr(best.netPerQuintal)}/quintal).</div>`
-      : `<div class="recommend">✅ <b>${bm.nameHi} · ${bm.nameEn} le jayen</b> — dhulai ke baad bhi Gorakhpur se <b>${inr(extra)} zyada</b> milega. Net: <b>${inr(best.net)}</b> (${inr(best.netPerQuintal)}/quintal).</div>`;
+      ? `<div class="recommend"><b>Gorakhpur mein hi bechen · गोरखपुर में ही बेचें</b> — door ki mandi ka zyada bhaav dhulai mein kha jata hai. Net: <b>${inr(best.net)}</b> (${inr(best.netPerQuintal)}/quintal).</div>`
+      : `<div class="recommend"><b>${bm.nameHi} · ${bm.nameEn} le jayen</b> — dhulai ke baad bhi Gorakhpur se <b>${inr(extra)} zyada</b> milega. Net: <b>${inr(best.net)}</b> (${inr(best.netPerQuintal)}/quintal).</div>`;
+  }
+
+  if (qty <= 0) {
+    verdict = `<div class="recommend empty">Matra (quintal) bharein — phir har mandi ka net hisaab aur sahi salah yahan dikhegi.</div>`;
   }
 
   $("bestResult").innerHTML = `
-    <table class="rank">
-      <thead><tr><th>Mandi · मंडी</th><th class="hide-sm">Doori</th><th>Bhaav</th>
-      <th class="hide-sm">Kul · कुल</th><th>Dhulai · ढुलाई</th><th>Net haath mein</th><th class="hide-sm">Net/q</th></tr></thead>
+    <div class="table-scroll"><table class="rank">
+      <caption>${crop.nameHi} · ${crop.nameEn} — dhulai ke baad net, sabse zyada upar</caption>
+      <thead><tr><th scope="col">Mandi · मंडी</th><th scope="col" class="hide-sm">Doori</th><th scope="col">Bhaav</th>
+      <th scope="col" class="hide-sm">Kul · कुल</th><th scope="col">Dhulai · ढुलाई</th><th scope="col">Net haath mein</th><th scope="col" class="hide-sm">Net/q</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>${verdict}`;
+    </table></div>${verdict}`;
 }
 
 // ── Profit calculator ────────────────────────────────────────────────────
@@ -177,7 +185,7 @@ function renderProfit() {
       ? "Zameen aur paidavaar bharein — break-even bhaav yahan dikhega."
       : price >= r.breakEvenPrice
         ? `Break-even ${inr(r.breakEvenPrice)}/quintal hai — isse upar ka har ₹ seedha munafa hai. (ROI on cost: ${r.roiPct === null ? "—" : r.roiPct.toFixed(1) + "%"})`
-        : `⚠ Is bhaav par ghata hai — kam se kam ${inr(r.breakEvenPrice)}/quintal chahiye kharcha nikalne ke liye.`;
+        : `Is bhaav par ghata hai — kam se kam ${inr(r.breakEvenPrice)}/quintal chahiye kharcha nikalne ke liye.`;
 }
 
 // ── Sowing advisory ──────────────────────────────────────────────────────
@@ -188,8 +196,8 @@ function renderSowing() {
     `sow now? · अभी बोयें? — based on current month: ${MONTH_NAMES[month - 1]} ${now.getFullYear()}`;
   const months = (arr) => arr.map((m) => MONTH_NAMES[m - 1]).join(", ");
   const badge = {
-    now: '<span class="badge">✅ ABHI BOYEN · अभी बोयें</span>',
-    soon: '<span class="badge soon">⏳ Agle mahine · अगले महीने</span>',
+    now: '<span class="badge">Abhi boyen · अभी बोयें</span>',
+    soon: '<span class="badge soon">Agle mahine · अगले महीने</span>',
     off: '<span class="badge off">Abhi nahi · अभी नहीं</span>',
   };
   $("cropGrid").innerHTML = CROPS.map((c) => `

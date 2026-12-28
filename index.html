@@ -3,102 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="design-version" content="v2-mandimitra" />
+  <meta name="theme-color" content="#143d22" />
   <title>MandiMitra · मंडी मित्र — UP Mandi Prices, Profit Calculator &amp; Sowing Advisory</title>
   <meta name="description" content="MandiMitra: 30-day mandi price tracker for Gorakhpur, Lucknow, Kanpur and Varanasi, best-mandi-to-sell recommendation after transport cost, crop profit calculator and sowing-window advisory for Purvanchal farmers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23143d22'/%3E%3Cpath d='M32 52V26M32 26c-8 0-13-6-13-14 8 0 13 6 13 14zm0 0c8 0 13-6 13-14-8 0-13 6-13 14zm0 12c-8 0-13-6-13-14 8 0 13 6 13 14zm0 0c8 0 13-6 13-14-8 0-13 6-13 14z' stroke='%23f2b705' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 </head>
 <body>
-  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <a class="skip-link" href="#prices">Seedha bhaav par jayen · भाव पर जाएँ</a>
 
+  <!-- Signature: the painted mandi price-board. Today's Gorakhpur bhaav
+       sits on the board itself, the way it would be chalked at the gate. -->
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">पूर्वांचल किसान साथी · Purvanchal Farmer Companion</p>
-      <h1>🌾 MandiMitra <span class="hi">मंडी मित्र</span></h1>
+      <div class="hero-top">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 56V26M32 26c-8 0-13-6-13-14 8 0 13 6 13 14zm0 0c8 0 13-6 13-14-8 0-13 6-13 14zm0 12c-8 0-13-6-13-14 8 0 13 6 13 14zm0 0c8 0 13-6 13-14-8 0-13 6-13 14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="hero-place">पूर्वांचल किसान साथी · Purvanchal farmer companion</p>
+      </div>
+      <h1>MandiMitra <span class="hi">मंडी मित्र</span></h1>
       <p class="tagline">
         बेचने से पहले भाव जानो। Track 30-day mandi prices across Gorakhpur, Varanasi,
         Lucknow &amp; Kanpur, find which mandi actually pays best <em>after transport</em>,
         and check your crop profit before you sow.
       </p>
-      <div class="hero-stats" id="heroStats"><!-- filled by app.js --></div>
+
+      <div class="board">
+        <p class="board-head">
+          <span>Aaj ka bhaav · आज का भाव</span>
+          <span class="board-place">Gorakhpur · गोरखपुर — ₹/quintal</span>
+        </p>
+        <div class="hero-stats" id="heroStats"><!-- filled by app.js --></div>
+      </div>
+
+      <nav class="quick-nav" aria-label="Sections">
+        <a href="#prices">Mandi bhaav</a>
+        <a href="#best">Kahan bechen?</a>
+        <a href="#profit">Munafa calculator</a>
+        <a href="#sowing">Buwai salah</a>
+      </nav>
     </div>
   </header>
 
   <main class="wrap">
 
     <!-- ── Price chart ─────────────────────────────────────────────── -->
-    <section class="card" id="prices">
+    <section class="card" id="prices" aria-labelledby="pricesTitle">
       <div class="card-head">
-        <h2>📈 Mandi Bhaav · मंडी भाव <span class="sub">last 30 days, ₹/quintal (₹/क्विंटल)</span></h2>
+        <h2 id="pricesTitle">
+          <svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M7 15l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Mandi Bhaav · मंडी भाव
+        </h2>
+        <p class="sub">Last 30 days, ₹/quintal (₹/क्विंटल). Fasal aur mandi chunein, graph turant badlega.</p>
       </div>
       <div class="controls">
-        <label>Fasal · फसल
+        <label for="chartCrop">Fasal · फसल
           <select id="chartCrop"></select>
         </label>
-        <label>Mandi · मंडी
+        <label for="chartMandi">Mandi · मंडी
           <select id="chartMandi"></select>
         </label>
       </div>
-      <div class="stat-row" id="chartStats"><!-- filled by app.js --></div>
-      <div class="chart-box" id="chartBox" role="img" aria-label="30-day price chart"></div>
+      <div class="stat-row" id="chartStats" aria-live="polite"><!-- filled by app.js --></div>
+      <div class="chart-box" id="chartBox" role="img" aria-label="30-day price chart" tabindex="0"></div>
       <p class="note">Illustrative prices modelled on MSP / typical UP mandi levels — not a live APMC feed. भाव उदाहरण के लिए हैं, लाइव नहीं।</p>
     </section>
 
     <!-- ── Best mandi ──────────────────────────────────────────────── -->
-    <section class="card" id="best">
+    <section class="card" id="best" aria-labelledby="bestTitle">
       <div class="card-head">
-        <h2>🚜 Kahan Bechen? · कहाँ बेचें? <span class="sub">best mandi after transport cost</span></h2>
+        <h2 id="bestTitle">
+          <svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17h13V7H8l-2-3H3v13zm13 0h2l3-4v-3h-5v7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Kahan Bechen? · कहाँ बेचें?
+        </h2>
+        <p class="sub">Best mandi after transport cost — zyada bhaav hamesha zyada munafa nahi hota.</p>
       </div>
       <div class="controls">
-        <label>Fasal · फसल
+        <label for="bestCrop">Fasal · फसल
           <select id="bestCrop"></select>
         </label>
-        <label>Matra · मात्रा (quintal)
+        <label for="bestQty">Matra · मात्रा (quintal)
           <input type="number" id="bestQty" min="0" step="1" value="50" inputmode="decimal" />
         </label>
-        <label>Transport · ढुलाई (₹/km)
+        <label for="bestRate">Transport · ढुलाई (₹/km)
           <input type="number" id="bestRate" min="0" step="1" value="35" inputmode="decimal" />
         </label>
       </div>
       <p class="note">Base: Gorakhpur · गोरखपुर. Distances are approximate road km; transport is charged once per trip (distance × ₹/km).</p>
-      <div id="bestResult"><!-- filled by app.js --></div>
+      <div id="bestResult" aria-live="polite"><!-- filled by app.js --></div>
     </section>
 
     <!-- ── Profit calculator ───────────────────────────────────────── -->
-    <section class="card" id="profit">
+    <section class="card" id="profit" aria-labelledby="profitTitle">
       <div class="card-head">
-        <h2>🧮 Munafa Calculator · मुनाफा कैलकुलेटर <span class="sub">cost, revenue, break-even — live</span></h2>
+        <h2 id="profitTitle">
+          <svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Munafa Calculator · मुनाफा कैलकुलेटर
+        </h2>
+        <p class="sub">Cost, revenue aur break-even bhaav — har number badalte hi live hisaab.</p>
       </div>
       <div class="controls">
-        <label>Fasal preset · फसल चुनें
+        <label for="profitCrop">Fasal preset · फसल चुनें
           <select id="profitCrop"></select>
         </label>
-        <label>Zameen · ज़मीन (acre)
+        <label for="pAcres">Zameen · ज़मीन (acre)
           <input type="number" id="pAcres" min="0" step="0.1" value="2" inputmode="decimal" />
         </label>
-        <label>Paidavaar · पैदावार (quintal/acre)
+        <label for="pYield">Paidavaar · पैदावार (quintal/acre)
           <input type="number" id="pYield" min="0" step="0.5" inputmode="decimal" />
         </label>
-        <label>Expected bhaav · अपेक्षित भाव (₹/quintal)
+        <label for="pPrice">Expected bhaav · अपेक्षित भाव (₹/quintal)
           <input type="number" id="pPrice" min="0" step="5" inputmode="decimal" />
         </label>
       </div>
       <fieldset class="costs">
         <legend>Kharcha · खर्चा (₹ per acre)</legend>
-        <label>Beej · बीज <input type="number" id="cSeed" min="0" step="50" inputmode="decimal" /></label>
-        <label>Khaad · खाद <input type="number" id="cFertilizer" min="0" step="50" inputmode="decimal" /></label>
-        <label>Mazdoori · मज़दूरी <input type="number" id="cLabour" min="0" step="50" inputmode="decimal" /></label>
-        <label>Sichai · सिंचाई <input type="number" id="cIrrigation" min="0" step="50" inputmode="decimal" /></label>
-        <label>Annya · अन्य <input type="number" id="cOther" min="0" step="50" inputmode="decimal" /></label>
+        <label for="cSeed">Beej · बीज <input type="number" id="cSeed" min="0" step="50" inputmode="decimal" /></label>
+        <label for="cFertilizer">Khaad · खाद <input type="number" id="cFertilizer" min="0" step="50" inputmode="decimal" /></label>
+        <label for="cLabour">Mazdoori · मज़दूरी <input type="number" id="cLabour" min="0" step="50" inputmode="decimal" /></label>
+        <label for="cIrrigation">Sichai · सिंचाई <input type="number" id="cIrrigation" min="0" step="50" inputmode="decimal" /></label>
+        <label for="cOther">Annya · अन्य <input type="number" id="cOther" min="0" step="50" inputmode="decimal" /></label>
       </fieldset>
-      <div class="stat-row big" id="profitResult"><!-- filled by app.js --></div>
-      <p class="note" id="profitVerdict"></p>
+      <div class="stat-row big" id="profitResult" aria-live="polite"><!-- filled by app.js --></div>
+      <p class="note verdict" id="profitVerdict"></p>
     </section>
 
     <!-- ── Sowing advisory ─────────────────────────────────────────── -->
-    <section class="card" id="sowing">
+    <section class="card" id="sowing" aria-labelledby="sowingTitle">
       <div class="card-head">
-        <h2>🌱 Buwai Salah · बुवाई सलाह <span class="sub" id="sowingMonth"></span></h2>
+        <h2 id="sowingTitle">
+          <svg class="h-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-8m0 0c0-4-3-7-8-7 0 5 3 7 8 7zm0 0c0-4 3-7 8-7 0 5-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Buwai Salah · बुवाई सलाह
+        </h2>
+        <p class="sub" id="sowingMonth"></p>
       </div>
       <div class="crop-grid" id="cropGrid"><!-- filled by app.js --></div>
     </section>
@@ -106,10 +146,10 @@
   </main>
 
   <footer>
-    <p>MandiMitra · मंडी मित्र — built for Purvanchal farmers. Prices shown are illustrative
+    <p><strong>MandiMitra · मंडी मित्र</strong> — built for Purvanchal farmers. Prices shown are illustrative
        (modelled on MSP/typical mandi levels), not live APMC data; always confirm the day's
        bhaav at your mandi before selling.</p>
-    <p class="muted">Static site · no backend · no tracking · works offline once loaded.</p>
+    <p class="muted">Static site · no backend · no tracking · system fonts take over if the webfonts cannot load.</p>
   </footer>
 
   <script type="module" src="js/app.js"></script>
