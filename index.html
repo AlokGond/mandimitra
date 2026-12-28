@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MandiMitra · मंडी मित्र — UP Mandi Prices, Profit Calculator &amp; Sowing Advisory</title>
+  <meta name="description" content="MandiMitra: 30-day mandi price tracker for Gorakhpur, Lucknow, Kanpur and Varanasi, best-mandi-to-sell recommendation after transport cost, crop profit calculator and sowing-window advisory for Purvanchal farmers." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">पूर्वांचल किसान साथी · Purvanchal Farmer Companion</p>
+      <h1>🌾 MandiMitra <span class="hi">मंडी मित्र</span></h1>
+      <p class="tagline">
+        बेचने से पहले भाव जानो। Track 30-day mandi prices across Gorakhpur, Varanasi,
+        Lucknow &amp; Kanpur, find which mandi actually pays best <em>after transport</em>,
+        and check your crop profit before you sow.
+      </p>
+      <div class="hero-stats" id="heroStats"><!-- filled by app.js --></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ── Price chart ─────────────────────────────────────────────── -->
+    <section class="card" id="prices">
+      <div class="card-head">
+        <h2>📈 Mandi Bhaav · मंडी भाव <span class="sub">last 30 days, ₹/quintal (₹/क्विंटल)</span></h2>
+      </div>
+      <div class="controls">
+        <label>Fasal · फसल
+          <select id="chartCrop"></select>
+        </label>
+        <label>Mandi · मंडी
+          <select id="chartMandi"></select>
+        </label>
+      </div>
+      <div class="stat-row" id="chartStats"><!-- filled by app.js --></div>
+      <div class="chart-box" id="chartBox" role="img" aria-label="30-day price chart"></div>
+      <p class="note">Illustrative prices modelled on MSP / typical UP mandi levels — not a live APMC feed. भाव उदाहरण के लिए हैं, लाइव नहीं।</p>
+    </section>
+
+    <!-- ── Best mandi ──────────────────────────────────────────────── -->
+    <section class="card" id="best">
+      <div class="card-head">
+        <h2>🚜 Kahan Bechen? · कहाँ बेचें? <span class="sub">best mandi after transport cost</span></h2>
+      </div>
+      <div class="controls">
+        <label>Fasal · फसल
+          <select id="bestCrop"></select>
+        </label>
+        <label>Matra · मात्रा (quintal)
+          <input type="number" id="bestQty" min="0" step="1" value="50" inputmode="decimal" />
+        </label>
+        <label>Transport · ढुलाई (₹/km)
+          <input type="number" id="bestRate" min="0" step="1" value="35" inputmode="decimal" />
+        </label>
+      </div>
+      <p class="note">Base: Gorakhpur · गोरखपुर. Distances are approximate road km; transport is charged once per trip (distance × ₹/km).</p>
+      <div id="bestResult"><!-- filled by app.js --></div>
+    </section>
+
+    <!-- ── Profit calculator ───────────────────────────────────────── -->
+    <section class="card" id="profit">
+      <div class="card-head">
+        <h2>🧮 Munafa Calculator · मुनाफा कैलकुलेटर <span class="sub">cost, revenue, break-even — live</span></h2>
+      </div>
+      <div class="controls">
+        <label>Fasal preset · फसल चुनें
+          <select id="profitCrop"></select>
+        </label>
+        <label>Zameen · ज़मीन (acre)
+          <input type="number" id="pAcres" min="0" step="0.1" value="2" inputmode="decimal" />
+        </label>
+        <label>Paidavaar · पैदावार (quintal/acre)
+          <input type="number" id="pYield" min="0" step="0.5" inputmode="decimal" />
+        </label>
+        <label>Expected bhaav · अपेक्षित भाव (₹/quintal)
+          <input type="number" id="pPrice" min="0" step="5" inputmode="decimal" />
+        </label>
+      </div>
+      <fieldset class="costs">
+        <legend>Kharcha · खर्चा (₹ per acre)</legend>
+        <label>Beej · बीज <input type="number" id="cSeed" min="0" step="50" inputmode="decimal" /></label>
+        <label>Khaad · खाद <input type="number" id="cFertilizer" min="0" step="50" inputmode="decimal" /></label>
+        <label>Mazdoori · मज़दूरी <input type="number" id="cLabour" min="0" step="50" inputmode="decimal" /></label>
+        <label>Sichai · सिंचाई <input type="number" id="cIrrigation" min="0" step="50" inputmode="decimal" /></label>
+        <label>Annya · अन्य <input type="number" id="cOther" min="0" step="50" inputmode="decimal" /></label>
+      </fieldset>
+      <div class="stat-row big" id="profitResult"><!-- filled by app.js --></div>
+      <p class="note" id="profitVerdict"></p>
+    </section>
+
+    <!-- ── Sowing advisory ─────────────────────────────────────────── -->
+    <section class="card" id="sowing">
+      <div class="card-head">
+        <h2>🌱 Buwai Salah · बुवाई सलाह <span class="sub" id="sowingMonth"></span></h2>
+      </div>
+      <div class="crop-grid" id="cropGrid"><!-- filled by app.js --></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>MandiMitra · मंडी मित्र — built for Purvanchal farmers. Prices shown are illustrative
+       (modelled on MSP/typical mandi levels), not live APMC data; always confirm the day's
+       bhaav at your mandi before selling.</p>
+    <p class="muted">Static site · no backend · no tracking · works offline once loaded.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
